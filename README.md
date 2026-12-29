@@ -2,7 +2,14 @@
 
 A browser-based material editor with **16 animated WebGL backgrounds**. Pick a shader, tune the motion, then save a still image or take the code with you.
 
-![Prism Flow in Shader Studio](preview.png)
+**[Open Shader Studio →](https://asdwsd2s.github.io/shader-studio/)** · [Download ZIP](https://github.com/asdwsd2s/shader-studio/archive/refs/heads/main.zip)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="preview.png">
+  <img src="prism.webp" width="100%" alt="Prism Flow animated shader">
+</picture>
+
+[Desktop layout](preview.png)
 
 [Phone layout](mobile.png) · [Shader collection](materials.js) · [Renderer](render.js) · [Browser checks](test.cjs)
 
