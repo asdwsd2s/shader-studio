@@ -15,12 +15,12 @@ A browser-based material editor with **16 animated WebGL backgrounds**. Pick a s
 
 ## Try it
 
-Open `index.html` in a browser with WebGL enabled. The editor works offline, includes local fonts and uses no backend. The interface is in Russian.
+Open `index.html` in a browser with WebGL enabled. The editor works offline, includes local fonts and uses no backend. English is the default. Select **RU** for Russian or **EN** to return to English. The browser remembers your choice when local storage is available.
 
-1. Open **Библиотека** or scroll the thumbnail strip. The heart saves the selected material to **Избранное**.
+1. Open **Library** or scroll the thumbnail strip. The heart saves the selected material to **Favorites**.
 2. Choose a frame ratio under the preview. Auto matches the editor area. Fixed ratios such as 16:9 or 9:16 keep the composition consistent when resizing. Use a swatch, the color picker or a six-digit hex code.
-3. Change scale, speed and the two material-specific controls. **Перемешать** randomizes the current material. The reset arrow restores its defaults.
-4. Open **Экспорт** to download the current material. The preview pauses while the dialog is open.
+3. Change scale, speed and the two material-specific controls. **Shuffle** randomizes the current material. The reset arrow restores its defaults.
+4. Open **Export** to download the current material. The preview pauses while the dialog is open.
 
 The active material, favorites and settings are saved in local storage when available. Local file storage depends on the browser. Moving the folder or opening the editor from another origin can start a fresh session.
 

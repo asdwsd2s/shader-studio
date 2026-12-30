@@ -27,7 +27,7 @@ function icon(el,key,label){
 }
 document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon))
 const fields=[
-  ['scale','Масштаб',.4,3],['detail','',.1,3],['power','',.1,2.5],['speed','Скорость',.05,2]
+  ['scale','Scale',.4,3],['detail','',.1,3],['power','',.1,2.5],['speed','Speed',.05,2]
 ]
 const key='shader-studio.v2'
 const validColor=s=>typeof s==='string' && /^#[\da-f]{6}$/i.test(s)
@@ -55,10 +55,11 @@ function save(){
   })
   try{localStorage.setItem(key,JSON.stringify(data))}catch{}
 }
+const webglWarning='WebGL is unavailable. Showing still previews. Enable hardware acceleration and reload the page.'
 let engine
 try{engine=mount(canvas,sourceFor(current()),state)}
 catch(error){
-  $('#notice').textContent='WebGL недоступен. Показаны статичные превью. Включите аппаратное ускорение и обновите страницу.'
+  $('#notice').textContent=tr(webglWarning)
   $('#notice').hidden=false
   console.warn(error.message)
   $('#play').disabled=true
@@ -68,7 +69,7 @@ catch(error){
 }
 function playIcon(){
   const paused=!engine||engine.paused
-  icon($('#play'),paused?'play':'pause',paused?'Запустить':'Пауза')
+  icon($('#play'),paused?'play':'pause',tr(paused?'Play':'Pause'))
 }
 $('#play').onclick=()=>{engine?.toggle();playIcon()}
 reduced.addEventListener('change',playIcon)
@@ -104,9 +105,10 @@ $('#replay').onclick=()=>{state.time=0;engine.draw()}
 
 const hex=$('#hex')
 const palette=['#8256ff','#528cff','#36ffbd','#ffb24b','#ff5579','#f6f5ff']
+const colorNames=['Purple','Blue','Mint','Gold','Pink','White']
 const swatches=palette.map((color,i)=>{
   const b=document.createElement('button')
-  b.ariaLabel=['Фиолетовый','Синий','Мятный','Золотой','Розовый','Белый'][i]
+  b.ariaLabel=tr(colorNames[i])
   b.style.setProperty('--swatch',color)
   b.onclick=()=>setColor(color)
   $('#colors label').before(b)
@@ -140,7 +142,7 @@ const sliders=fields.map(([key,name,min,max])=>{
   const input=el.querySelector('input')
   Object.assign(input,{min,max,step:.01})
   function update(){
-    input.ariaLabel=name||current()[key==='detail'?'texture':'shape']
+    input.ariaLabel=tr(name||current()[key==='detail'?'texture':'shape'])
     el.querySelector('.row span').textContent=input.ariaLabel
     input.value=state[key]
     el.querySelector('output').value=state[key].toFixed(2)
@@ -166,7 +168,7 @@ $('#reset').onclick=()=>{Object.assign(state,current().defaults);refresh()}
 function showFavorite(){
   const on=favorites.has(current().id)
   $('#like').setAttribute('aria-pressed',on)
-  $('#like').title=on?'Убрать из избранного':'В избранное'
+  $('#like').ariaLabel=$('#like').title=tr(on?'Remove from favorites':'Add to favorites')
 }
 $('#like').onclick=()=>{
   const {id}=current()
@@ -214,7 +216,7 @@ function select(i,initial=false){
   $('#number').textContent=String(index+1).padStart(2,'0')
   $('#total').textContent=presets.length
   $('h1').textContent=current().name
-  $('#family').textContent=families[current().family]
+  $('#family').textContent=tr(families[current().family])
   tiles.forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
   const b=tiles[index]
   strip.scrollTo({left:b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2,behavior:initial||reduced.matches?'instant':'smooth'})
@@ -225,10 +227,10 @@ $('#prev').onclick=()=>select(index-1)
 $('#next').onclick=()=>select(index+1)
 select(index,true)
 
-const categories=['Все',...families,'Избранное']
+const categories=['All',...families,'Favorites']
 const options=categories.map((name,i)=>{
   const button=document.createElement('button')
-  button.textContent=name
+  button.textContent=tr(name)
   if(i===categories.length-1)icon(button,'heart')
   button.onclick=()=>filter(i)
   $('#filters').append(button)
@@ -283,4 +285,20 @@ document.onkeydown=e=>{
     select(index+(e.key==='ArrowLeft'?-1:1))
     if(strip.contains(e.target))tiles[index].focus({preventScroll:true})
   }
+}
+
+languageButton.onclick=()=>{
+  language=language==='en'?'ru':'en'
+  try{localStorage.setItem(languageKey,language)}catch{}
+  applyLanguage()
+  for(const el of document.querySelectorAll('[data-icon][aria-label]:not(#full,#restore)')){
+    el.title=el.ariaLabel
+  }
+  swatches.forEach((b,i)=>b.ariaLabel=tr(colorNames[i]))
+  options.forEach((b,i)=>b.lastChild.textContent=tr(categories[i]))
+  $('#family').textContent=tr(families[current().family])
+  sliders.forEach(update=>update())
+  if(!engine)$('#notice').textContent=tr(webglWarning)
+  playIcon()
+  showFavorite()
 }

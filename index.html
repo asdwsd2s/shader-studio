@@ -1,87 +1,89 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a090e">
-  <meta name="description" content="16 анимированных WebGL-материалов. Настройте свет, цвет и движение, сохраните изображение или экспортируйте HTML и GLSL.">
-  <title>Shader Studio — интерактивные материалы</title>
+  <meta name="description" content="Customize 16 animated WebGL backgrounds. Adjust light, color and motion, then export PNG, HTML or GLSL.">
+  <title>Shader Studio — Interactive materials</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <strong lang="en"><img src="mark.svg" width="40" height="40" alt="">Shader Studio</strong>
-    <button id="browse" data-icon="grid" aria-label="Библиотека"><span>Библиотека</span></button>
-    <button id="export" data-icon="export" class="white" aria-label="Экспорт"><span>Экспорт</span></button>
+    <button id="language" type="button" lang="ru" aria-label="Переключить на русский">RU</button>
+    <button id="browse" data-icon="grid" aria-label="Library"><span>Library</span></button>
+    <button id="export" data-icon="export" class="white" aria-label="Export"><span>Export</span></button>
   </header>
   <main>
-    <section id="stage" aria-label="Просмотр">
+    <section id="stage" aria-label="Preview">
       <div id="viewport">
-        <canvas id="scene" aria-label="Анимированный материал WebGL"></canvas>
+        <canvas id="scene" aria-label="Animated WebGL material"></canvas>
       </div>
       <div class="player">
-        <button id="play" aria-label="Пауза"></button>
-        <button id="replay" data-icon="restart" aria-label="В начало"></button>
+        <button id="play" aria-label="Pause"></button>
+        <button id="replay" data-icon="restart" aria-label="Restart"></button>
         <span id="clock">00:00</span>
         <label id="ratio" data-icon="frame">
-          <select aria-label="Пропорции кадра">
-            <option value="auto">Авто</option>
+          <select aria-label="Aspect ratio">
+            <option value="auto">Auto</option>
             <option>16:9</option><option>4:3</option><option>1:1</option><option>4:5</option><option>9:16</option>
           </select>
         </label>
-        <button id="full" data-icon="expand" aria-label="Скрыть интерфейс" title="Скрыть интерфейс (F)"></button>
+        <button id="full" data-icon="expand" aria-label="Hide interface" title="Hide interface (F)"></button>
       </div>
     </section>
-    <section id="panel" aria-label="Настройка материала">
+    <section id="panel" aria-label="Material settings">
       <div id="current">
         <div class="row">
           <span id="family"></span>
-          <button id="prev" data-icon="left" aria-label="Предыдущий материал"></button>
+          <button id="prev" data-icon="left" aria-label="Previous material"></button>
           <span class="counter"><b id="number">01</b> / <span id="total">16</span></span>
-          <button id="next" data-icon="right" aria-label="Следующий материал"></button>
+          <button id="next" data-icon="right" aria-label="Next material"></button>
         </div>
         <div class="row name">
           <h1 lang="en" aria-live="polite">Prism Flow</h1>
-          <button id="like" data-icon="heart" aria-label="В избранное" aria-pressed="false"></button>
+          <button id="like" data-icon="heart" aria-label="Add to favorites" aria-pressed="false"></button>
         </div>
       </div>
       <div id="controls">
-        <label class="row" id="tone">Цвет<input id="hex" type="text" aria-label="Цвет в формате HEX" maxlength="7" spellcheck="false" autocomplete="off"></label>
-        <div id="colors" role="group" aria-label="Палитра">
-          <label data-icon="plus" title="Свой цвет"><input type="color" aria-label="Свой цвет"></label>
+        <label class="row" id="tone">Color<input id="hex" type="text" aria-label="HEX color" maxlength="7" spellcheck="false" autocomplete="off"></label>
+        <div id="colors" role="group" aria-label="Palette">
+          <label data-icon="plus" title="Custom color"><input type="color" aria-label="Custom color"></label>
         </div>
         <div id="ranges"></div>
         <div class="tools">
-          <button id="random" data-icon="shuffle">Перемешать</button>
-          <button id="reset" aria-label="Вернуть исходные параметры" data-icon="reset"></button>
+          <button id="random" data-icon="shuffle">Shuffle</button>
+          <button id="reset" aria-label="Reset settings" data-icon="reset"></button>
         </div>
       </div>
     </section>
-    <nav id="strip" aria-label="Материалы"></nav>
+    <nav id="strip" aria-label="Materials"></nav>
   </main>
-  <button id="restore" data-icon="shrink" hidden aria-label="Вернуть интерфейс" title="Вернуть интерфейс (Esc)"></button>
+  <button id="restore" data-icon="shrink" hidden aria-label="Show interface" title="Show interface (Esc)"></button>
   <dialog id="library" aria-labelledby="lib-title">
-    <div class="row"><h2 id="lib-title">Библиотека</h2><button class="close" data-icon="close" aria-label="Закрыть"></button></div>
-    <div id="filters" role="group" aria-label="Категории"></div>
+    <div class="row"><h2 id="lib-title">Library</h2><button class="close" data-icon="close" aria-label="Close"></button></div>
+    <div id="filters" role="group" aria-label="Categories"></div>
     <div id="collection"></div>
-    <p id="empty" hidden>В избранном пока пусто. Нажмите на сердце рядом с названием, чтобы сохранить материал.</p>
+    <p id="empty" hidden>No favorites yet. Select the heart next to a material’s name to save it here.</p>
   </dialog>
   <dialog id="output" aria-labelledby="out-title">
-    <div class="row"><h2 id="out-title">Экспорт</h2><button class="close" data-icon="close" aria-label="Закрыть"></button></div>
-    <div id="formats" role="group" aria-label="Формат">
+    <div class="row"><h2 id="out-title">Export</h2><button class="close" data-icon="close" aria-label="Close"></button></div>
+    <div id="formats" role="group" aria-label="Format">
       <button>HTML</button><button>GLSL</button><button>PNG</button>
     </div>
-    <label id="size" hidden>Размер PNG<select aria-label="Размер PNG"></select></label>
+    <label id="size" hidden>PNG size<select aria-label="PNG size"></select></label>
     <p id="hint"></p>
-    <textarea readonly spellcheck="false" aria-label="Код"></textarea>
-    <img id="snapshot" alt="Кадр для скачивания" hidden>
+    <textarea readonly spellcheck="false" aria-label="Code"></textarea>
+    <img id="snapshot" alt="Frame to download" hidden>
     <div class="actions">
-      <button id="copy" data-icon="copy"><span>Копировать</span></button>
-      <a id="download" class="white" download data-icon="download">Скачать</a>
+      <button id="copy" data-icon="copy"><span>Copy</span></button>
+      <a id="download" class="white" download data-icon="download">Download</a>
     </div>
   </dialog>
   <div id="notice" role="status" hidden></div>
+  <script src="locale.js"></script>
   <script src="original.js"></script>
   <script src="materials.js"></script>
   <script src="render.js"></script>

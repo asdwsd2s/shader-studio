@@ -5,7 +5,7 @@ function pageSource(){
     ? 'width:min(100vw,'+(100*w/h)+'dvh);aspect-ratio:'+w+'/'+h+';height:auto'
     : 'width:100vw;height:100dvh'
   return `<!doctype html>
-<html lang="en">
+<html lang="${document.documentElement.lang}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${current().name} · Shader Studio</title>
@@ -47,7 +47,7 @@ function renderPNG(){
   const gl=canvas.getContext('webgl')
   const oldW=canvas.width,oldH=canvas.height
   const hint=$('#hint')
-  hint.textContent='Подготовка PNG…'
+  hint.textContent=tr('Preparing PNG…')
   $('#snapshot').hidden=true
   try{
     canvas.width=w
@@ -58,16 +58,16 @@ function renderPNG(){
     canvas.toBlob(blob=>{
       if(request!==revision)return
       if(!blob||gl.isContextLost()){
-        hint.textContent='Не удалось сохранить кадр. Выберите меньший размер.'
+        hint.textContent=tr('Could not save the frame. Try a smaller size.')
         return
       }
       attach(blob)
       $('#snapshot').src=fileURL
       $('#snapshot').hidden=false
-      hint.textContent='Кадр без интерфейса · '+(blob.size/1048576).toFixed(2)+' МБ'
+      hint.textContent=tr('Frame without controls')+' · '+(blob.size/1048576).toFixed(2)+' '+tr('MB')
     },'image/png')
   }catch{
-    hint.textContent='Выберите меньший размер для этого устройства.'
+    hint.textContent=tr('Choose a smaller size for this device.')
   }finally{
     canvas.width=oldW
     canvas.height=oldH
@@ -100,11 +100,11 @@ function exportAs(i){
     pngOptions()
     renderPNG()
   }else{
-    $('#hint').textContent=i?'Фрагментный шейдер для WebGL 1. Настройки указаны в первой строке.':'Страница с анимацией и выбранными пропорциями. Работает без сети.'
+    $('#hint').textContent=tr(i?'WebGL 1 fragment shader. The first line contains your settings.':'A standalone animation with your selected aspect ratio. Works offline.')
     area.value=i?'// Shader Studio · '+current().name+' · '+JSON.stringify(state)+'\n'+sourceFor(current()):pageSource()
     area.scrollTop=area.scrollLeft=0
     attach(new Blob([area.value],{type:i?'text/plain':'text/html'}))
-    $('#copy span').textContent='Копировать'
+    $('#copy span').textContent=tr('Copy')
   }
 }
 size.onchange=renderPNG
@@ -118,5 +118,5 @@ $('#copy').onclick=async()=>{
     area.select()
     try{success=document.execCommand('copy')}catch{}
   }
-  $('#copy span').textContent=success?'Скопировано':'Выделено'
+  $('#copy span').textContent=tr(success?'Copied':'Selected')
 }

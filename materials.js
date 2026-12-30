@@ -255,25 +255,25 @@ vec3 material(vec2 p,float t){
 }`
 
 // Preset order is shared by the filmstrip, keyboard navigation and the library.
-const families=['Оптика','Природа','Космос','Графика']
+const families=['Optics','Nature','Space','Graphics']
 const presets=[
-  ['Prism Flow',prism,0,'#8256ff',1.92,1.1,1,.32,'Рёбра','Изгиб'],
+  ['Prism Flow',prism,0,'#8256ff',1.92,1.1,1,.32,'Ridges','Bend'],
   ['Liquid Chrome',0,0,'#528cff',2.55,1.48,1.55,.55],
-  ['Solar Drift',singularity,2,'#ff7638',1.68,1.12,1.13,.55,'Структура','Сияние'],
-  ['Aurora',aurora,1,'#36ffbd',1.74,.9,.98,.52,'Лучи','Высота'],
+  ['Solar Drift',singularity,2,'#ff7638',1.68,1.12,1.13,.55,'Structure','Glow'],
+  ['Aurora',aurora,1,'#36ffbd',1.74,.9,.98,.52,'Rays','Height'],
   ['Fluted Glass',1,0,'#c694ff',1.18,1.1,.9,.46],
-  ['Red Satin',satin,1,'#ff2444',1.35,1.21,.86,.44,'Плетение','Складки'],
-  ['Tidal Pool',pool,1,'#36bada',1.7,1.5,1.14,.37,'Резкость','Волны'],
+  ['Red Satin',satin,1,'#ff2444',1.35,1.21,.86,.44,'Weave','Folds'],
+  ['Tidal Pool',pool,1,'#36bada',1.7,1.5,1.14,.37,'Sharpness','Waves'],
   ['Contour',2,3,'#ff6b35',1.38,1.25,1.1,.35],
-  ['Opal',opal,0,'#c794ff',1.81,1.2,1.26,.7,'Спектр','Перелив'],
-  ['Dunes',dunes,1,'#ff904f',1.69,.84,.94,.38,'Рябь','Высота'],
-  ['Warp Grid',grid,3,'#bfff4c',1.72,.56,.88,.49,'Сетка','Изгиб'],
-  ['Eclipse',eclipse,2,'#719aff',1.64,.93,1.15,.62,'Корона','Сияние'],
+  ['Opal',opal,0,'#c794ff',1.81,1.2,1.26,.7,'Spectrum','Iridescence'],
+  ['Dunes',dunes,1,'#ff904f',1.69,.84,.94,.38,'Ripples','Height'],
+  ['Warp Grid',grid,3,'#bfff4c',1.72,.56,.88,.49,'Grid','Bend'],
+  ['Eclipse',eclipse,2,'#719aff',1.64,.93,1.15,.62,'Corona','Glow'],
   ['Soft Grain',3,3,'#5bd5b8',1.5,1,.87,.42],
-  ['Hyperdrive',tunnel,2,'#cb75ff',1.84,1.15,.94,.82,'Плотность','Смещение'],
-  ['Halftone',halftone,3,'#ffe04a',1.38,.65,.91,.6,'Точки','Изгиб'],
-  ['Nebula',nebula,2,'#ee4b92',2.38,1.23,1.19,.31,'Облака','Глубина']
-].map(([name,shader,family,color,scale,detail,power,speed,texture='Детали',shape='Искажение'])=>({
+  ['Hyperdrive',tunnel,2,'#cb75ff',1.84,1.15,.94,.82,'Density','Offset'],
+  ['Halftone',halftone,3,'#ffe04a',1.38,.65,.91,.6,'Dots','Bend'],
+  ['Nebula',nebula,2,'#ee4b92',2.38,1.23,1.19,.31,'Clouds','Depth']
+].map(([name,shader,family,color,scale,detail,power,speed,texture='Detail',shape='Distortion'])=>({
   name,id:name.toLowerCase().replaceAll(' ','-'),shader,family,
   defaults:{color,scale,detail,power,speed,time:0},texture,shape
 }))

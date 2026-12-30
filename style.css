@@ -191,3 +191,14 @@ textarea{display:block;width:100%;height:43dvh;padding:16px;resize:none;backgrou
  #collection{max-height:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#language{font-size:13px;font-weight:700;border:1px solid var(--line);min-width:42px}
+@media(max-width:440px){
+  #export span{display:none}
+  #export{padding:0}
+  header{gap:6px}
+}
+@media(max-width:355px){
+  strong{font-size:16px;gap:4px}
+  strong img{width:25px;height:25px}
+}

@@ -1,7 +1,7 @@
 // This function also runs unchanged in the standalone HTML export.
 function mount(canvas, source, config, still=false) {
   const gl=canvas.getContext('webgl',{alpha:false, antialias:false, preserveDrawingBuffer:still})
-  if(!gl) throw Error('Для просмотра нужен WebGL. Включите аппаратное ускорение браузера.')
+  if(!gl) throw Error(document.documentElement.lang==='ru'?'Для просмотра нужен WebGL. Включите аппаратное ускорение браузера.':'WebGL is required. Enable hardware acceleration in your browser.')
   let program, buffer
   const u={}
   function compile(type, code){
